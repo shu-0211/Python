@@ -47,6 +47,7 @@ function updateInputDisplay() {
       messages.push(`${range.label}의 관측 범위(${range.min}~${range.max})를 벗어났습니다.`);
     }
   }
+  print("db")
   const rangeWarning = document.getElementById("range-warning");
   rangeWarning.hidden = messages.length === 0;
   rangeWarning.textContent = messages.join(" ") + " 예측의 신뢰도가 낮아질 수 있습니다.";

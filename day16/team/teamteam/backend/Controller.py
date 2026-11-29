@@ -52,7 +52,7 @@ def predict(data: PredictRequest):
         logger.exception("회복 점수 모델 또는 평가용 CSV 파일이 없습니다.")
         raise HTTPException(
             status_code=503,
-            detail="회복 점수 모델을 준비하지 못했습니다. day16/model.pkl과 평가용 CSV 파일을 확인해 주세요.",
+            detail="회복 점수 모델을 준비하지 못했습니다.  day16/model.pkl과 평가용 CSV 파일을 확인해 주세요.",
         ) from None
     except ArithmeticError:
         logger.exception("현재 입력 조합에서 유한한 회복 점수를 얻지 못했습니다.")
