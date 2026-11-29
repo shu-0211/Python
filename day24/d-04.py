@@ -39,6 +39,7 @@ model = nn.Sequential(
     nn.Flatten(),       # 32 * 8 * 8 ( 3차원) -> 2048(1차원)으로 평탄화
     nn.Linear( in_features=32*8*8 , out_features=64 ),
     nn.ReLU(),
+    # nn.Flatten(), 
     nn.Linear( in_features=64 , out_features=10 )
 ).to(device)
 
