@@ -114,3 +114,26 @@
 # # 원문 -> 청킹( 여러개 문장으로 추출 ) -> 토크나이즈( 단어장 추출 / 패딩 )
 # # -> 임베딩 -> 평균풀링( 유효단어추출/유효토큰수 ) -> [ 청크수 , (단어 이거 제거함)  , 벡터 ]
 # # DB 저장
+
+
+#=========================================
+
+[4] 임베딩 모델 ONNX 저장 ( 서빙 , 토치를 사용하지 않기위해 )
+
+!pip install -q onnx onnxscript
+
+# 0) 더미 데이터 토큰나이즈 / 설정 # 임의값으로 진행하고 onnx 테스트 위한 데이터
+dummy = tokenizer( '샘플문장' , return_tensors = 'pt')
+dyn = { 0 : 'batch' , 1 : 'seq' } # 배치 크기 # 시퀀스 / 단어수 길이 정의
+
+# 1) tokenizer 결과 input_is( 단어 ID = 임베딩 모델 학습시 단어가 아닌 ID 식별하여 빠르게 찾기 )
+# tokenizer 결과 attention_mask(단어 존재 여부) = 임베딩 모델 학습시 빠르게 가중치 계산
+torch.onnx.export(
+    model ,     # onnx 변환할 모델
+    ( dummy['input_ids'] , dummy['attention_mask'] ),
+    'model.onnx' ,   # 저장되는 경로 및 파일명
+    input_names = ['input_ids' , 'attention_mask'],
+    output_names = ['last_hidden_state'] ,                 # 사전모델 임베딩 모델이 최종으로
+    dynamic_axes = { 'input_ids' : dyn , 'attention_mask' : dyn , 'last_hidden_state' : dyn},
+    opset_version = 17                                   # onnx 버전
+)
